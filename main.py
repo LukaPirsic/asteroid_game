@@ -2,6 +2,8 @@ import pygame
 from logger import log_state
 from constants import PLAYER_RADIUS, SCREEN_WIDTH, SCREEN_HEIGHT
 from player import Player
+from asteroidfield import AsteroidField
+from asteroid import Asteroid
 
 def main():
     pygame.init()
@@ -10,6 +12,11 @@ def main():
 
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = updatable
+    asteroid_field = AsteroidField()
 
     Player.containers = (updatable, drawable)
 
@@ -30,7 +37,6 @@ def main():
 
         for obj in drawable:
             obj.draw(screen)
-#        player.draw(screen)
 
         pygame.display.flip()
 
