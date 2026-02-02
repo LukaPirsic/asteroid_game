@@ -32,7 +32,7 @@ class Asteroid(CircleShape):
         b = self.velocity.rotate(-random_angle)
 
         new_radius = self.radius - ASTEROID_MIN_RADIUS
-        asteriod = Asteroid(self.position.x, self.position.y, new_radius)
-        asteriod.velocity = a * 1.2
-        asteriod = Asteroid(self.position.x, self.position.y, new_radius)
-        asteriod.velocity = b * 1.2
+        asteroid = Asteroid(self.position.x, self.position.y, new_radius)
+        asteroid.velocity = a * 1.2
+        asteroid = Asteroid(self.position.x, self.position.y, new_radius)
+        asteroid.velocity = b * 1.2
