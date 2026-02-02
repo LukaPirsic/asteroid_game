@@ -26,7 +26,6 @@ def main():
     Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, PLAYER_RADIUS)
 
-
     dt = 0
 
 
@@ -49,7 +48,7 @@ def main():
                 if ast.collides_with(shot):
                     log_event("asteroid_shot")
                     shot.kill()
-                    ast.kill()
+                    ast.split()
 
         screen.fill("black")
 
